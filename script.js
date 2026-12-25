@@ -173,3 +173,44 @@ const bars=byId('plot2').getContext('2d');
   bars.fillStyle=i<7?'#ffa979':i===7||i===11?'#ffebbf':'#93583e';
   bars.fillRect(50+i*39,308-16*v,28,16*v);
 });
+
+// Calendar days use UTC, matching LeetCode submission timestamps.
+function showLeetCode(data) {
+  if (!data || !['All','Easy','Medium','Hard'].every(k=>Number.isInteger(data[k]) && data[k]>=0)
+      || data.All!==data.Easy+data.Medium+data.Hard || !Number.isFinite(data.updated)) return;
+  const stamp = new Date(data.updated*1000);
+  const day = 86400, last = Math.floor(data.updated/day)*day;
+  const calendar = data.calendar || {};
+  const totals = byId('lcTotals'), graph = byId('lcGraph');
+  function metric(label,value) {
+    const box=document.createElement('div'), dt=document.createElement('dt'), dd=document.createElement('dd');
+    dt.textContent=label;
+    dd.textContent=value;
+    box.append(dt,dd);
+    totals.append(box);
+  }
+  metric('Solved',data.All);
+  for (const key of ['Easy','Medium','Hard']) metric(key,data[key]);
+  if (data.rank>0) metric('Global rank','#'+Number(data.rank).toLocaleString('en-US'));
+  let streak=0, end=calendar[last]>0 ? last : last-day;
+  while(calendar[end-streak*day]>0 && streak<366) streak++;
+  const count=streak+(streak>=364 ? '+' : '');
+  metric('Submission streak',count+(streak===1?' day':' days'));
+  let active=0;
+  for(let i=363;i>=0;i--){
+    const time=last-i*day, n=Number(calendar[time]||0);
+    const cell=document.createElement('span');
+    cell.title=new Date(time*1000).toISOString().slice(0,10)+' · '+n+' submissions';
+    if(n>0) active++;
+    cell.className=n>=10?'high':n>=4?'mid':n>0?'low':'';
+    graph.append(cell);
+  }
+  const summary=active+' active days in 52 weeks';
+  graph.setAttribute('aria-label',summary+' by submission date');
+  byId('lcNote').textContent=summary+' · Brighter squares indicate more submissions · Updated '+stamp.toISOString().slice(0,10)+' UTC';
+  byId('lcData').hidden=false;
+}
+fetch('assets/leetcode.json',{cache:'no-cache'})
+  .then(response=>response.ok ? response.json() : null)
+  .then(showLeetCode)
+  .catch(()=>{}); // The profile link remains usable without a snapshot.

@@ -8,6 +8,8 @@ on:
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
+  schedule:
+    - cron: "23 0,12 * * *"
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
@@ -31,6 +33,39 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Refresh public LeetCode statistics
+        run: |
+          python3 - <<'PY'
+          import json, time, urllib.request
+          from pathlib import Path
+          query = """query ($username: String!) {
+            matchedUser(username: $username) {
+              profile { ranking }
+              submitStatsGlobal { acSubmissionNum { difficulty count } }
+              userCalendar { submissionCalendar }
+            }
+          }"""
+          user = 'abhaykumarmishra'
+          url = 'https://leetcode.com/graphql/'
+          body = json.dumps(dict(query=query, variables=dict(username=user))).encode()
+          headers = {'Content-Type':'application/json', 'Referer':'https://leetcode.com/u/'+user+'/'}
+          try:
+              with urllib.request.urlopen(urllib.request.Request(url, body, headers), timeout=12) as res:
+                  data = json.load(res)['data']['matchedUser']
+              counts = {v['difficulty']:v['count'] for v in data['submitStatsGlobal']['acSubmissionNum']}
+              stats = {k: counts[k] for k in ['All','Easy','Medium','Hard']}
+              stats.update(rank=data['profile']['ranking'], calendar=json.loads(data['userCalendar']['submissionCalendar']), updated=int(time.time()))
+              print('LeetCode snapshot ready:', counts)
+          except Exception as error:
+              print('::warning::LeetCode unavailable; checking previous snapshot.', type(error).__name__)
+              stats = None
+              try:
+                  with urllib.request.urlopen('https://abhaykumarmishra0567-jpg.github.io/portfolio/assets/leetcode.json',timeout=6) as res:
+                      stats = json.load(res)
+              except Exception:
+                  print('No saved snapshot. Showing profile link.')
+          Path('assets/leetcode.json').write_text(json.dumps(stats))
+          PY
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
@@ -41,3 +76,4 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
