@@ -57,8 +57,28 @@ jobs:
               stats.update(rank=data['profile']['ranking'], calendar=json.loads(data['userCalendar']['submissionCalendar']), updated=int(time.time()))
               print('LeetCode snapshot ready:', counts)
           except Exception as error:
-              print('::warning::LeetCode unavailable; checking previous snapshot.', type(error).__name__)
+              print('Direct request unavailable', getattr(error,'code',type(error).__name__))
               stats = None
+              for base in ['https://leetcode-api-faisalshohag.vercel.app/', 'https://alfa-leetcode-api.onrender.com/userProfile/', 'https://leetcode-stats-api.herokuapp.com/']:
+                  try:
+                      with urllib.request.urlopen(base+user,timeout=12) as res:
+                          d=json.load(res)
+                      if d.get('status') == 'error':
+                          raise ValueError('Profile unavailable')
+                      counts = {k:int(d[v+'Solved']) for k,v in zip(['All','Easy','Medium','Hard'],['total','easy','medium','hard'])}
+                      cal=d['submissionCalendar']
+                      if isinstance(cal,str):
+                          cal=json.loads(cal)
+                      cal={str(int(k)):int(v) for k,v in cal.items() if int(v)>0}
+                      rank=int(d['ranking'])
+                      if rank<=0 or counts['All'] != sum(counts[k] for k in ['Easy','Medium','Hard']) or min(counts.values())<0:
+                          raise ValueError('Invalid stats')
+                      stats=dict(counts,rank=rank,calendar=cal,updated=int(time.time()))
+                      print('LeetCode snapshot ready:',base,counts,len(cal),'active dates')
+                      break
+                  except Exception as err:
+                      print(base,getattr(err,'code',type(err).__name__))
+          if not stats:
               try:
                   with urllib.request.urlopen('https://abhaykumarmishra0567-jpg.github.io/portfolio/assets/leetcode.json',timeout=6) as res:
                       stats = json.load(res)
