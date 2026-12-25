@@ -1,113 +1,79 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Abhay Kumar Mishra — AI & ML student, developer and technology enthusiast. Explore projects, skills and contact details.">
-  <meta name="theme-color" content="#0b1020">
-  <title>Abhay Kumar Mishra | Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abhay Kumar Mishra — Machine learning & software projects</title>
+<meta name="description" content="Explore Abhay Kumar Mishra’s machine learning experiments, SQLite workspace, algorithm visualisations and embedded systems projects.">
+<meta name="theme-color" content="#0c1012">
+<meta property="og:title" content="Abhay Kumar Mishra · Portfolio">
+<meta property="og:description" content="Interactive tools for exploring machine learning, data and algorithms.">
+<meta property="og:image" content="https://abhaykumarmishra0567-jpg.github.io/portfolio/assets/profile.jpg">
+<link rel="stylesheet" href="style.css">
+<script defer src="script.js"></script>
 </head>
-<body>
-  <div class="scroll-progress" id="scrollProgress"></div>
-  <header class="site-header">
-    <nav class="nav container" aria-label="Main navigation">
-      <a class="brand" href="#home" aria-label="Abhay home"><span class="brand-mark">A</span><span>abhay<span class="brand-dot">.</span></span></a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
-      <div class="nav-links" id="navLinks">
-        <a href="#about">About</a><a href="#education">Education</a><a href="#skills">Skills</a>
-        <a href="#projects">Projects</a><a href="#contact" class="nav-contact">Let's talk <span>↗</span></a>
-      </div>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero section container" id="home">
-      <div class="hero-copy reveal">
-        <div class="eyebrow"><span class="status-dot"></span> OPEN TO LEARNING & COLLABORATION</div>
-        <p class="hero-kicker">HELLO, I'M</p>
-        <h1>Abhay Kumar<br><span class="gradient-text">Mishra.</span></h1>
-        <h2 class="role-line">I build things with <span id="typedRole">code</span><span class="cursor">|</span></h2>
-        <p class="hero-description">An Artificial Intelligence & Machine Learning student exploring the intersection of software, intelligent systems and thoughtful design.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#projects">Explore my work <span>↗</span></a>
-          <a class="button button-ghost" href="#contact">Get in touch</a>
-        </div>
-        <div class="hero-meta"><span><i></i> Based in India</span><span>Curious mind. Builder's mindset.</span></div>
-      </div>
-      <div class="hero-visual reveal">
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="portrait-frame"><img src="assets/profile.jpg" alt="Portrait of Abhay Kumar Mishra"></div>
-        <div class="floating-card card-top"><span class="card-icon">✳</span><span><b>AI + ML</b><small>Student & explorer</small></span></div>
-        <div class="floating-card card-bottom"><span class="code-icon">&lt;/&gt;</span><span><b>Always building</b><small>One idea at a time</small></span></div>
-        <div class="visual-caption">DESIGN · CODE · EXPERIMENT</div>
-      </div>
-    </section>
-
-    <section class="ticker" aria-label="Areas of interest"><div class="ticker-track">
-      <span>ARTIFICIAL INTELLIGENCE</span><b>✳</b><span>WEB DEVELOPMENT</span><b>✳</b><span>PROBLEM SOLVING</span><b>✳</b><span>INNOVATION</span><b>✳</b>
-      <span>ARTIFICIAL INTELLIGENCE</span><b>✳</b><span>WEB DEVELOPMENT</span><b>✳</b><span>PROBLEM SOLVING</span><b>✳</b><span>INNOVATION</span><b>✳</b>
-    </div></section>
-
-    <section class="section container" id="about">
-      <div class="section-heading reveal"><p class="section-index">01 / ABOUT</p><h2>A little about <span class="gradient-text">me.</span></h2></div>
-      <div class="about-grid">
-        <div class="about-lead reveal"><p class="large-copy">I’m a student, a curious problem-solver, and someone who enjoys turning ideas into <em>working experiences.</em></p></div>
-        <div class="about-text reveal"><p>I’m pursuing a B.Tech in Artificial Intelligence and Machine Learning at Shri Ramswaroop Memorial University. I enjoy learning how technology works—from writing code and building web interfaces to experimenting with connected devices and intelligent applications.</p><p>I believe good projects come from curiosity, consistent practice and the willingness to learn from every iteration. I’m currently strengthening my foundations in programming, web development and AI/ML.</p><div class="about-facts"><div><strong>01</strong><span>Curiosity first</span></div><div><strong>02</strong><span>Learn by building</span></div><div><strong>03</strong><span>Keep improving</span></div></div></div>
-      </div>
-    </section>
-
-    <section class="section section-muted" id="education">
-      <div class="container">
-        <div class="section-heading reveal"><p class="section-index">02 / EDUCATION</p><h2>The learning <span class="gradient-text">journey.</span></h2></div>
-        <div class="timeline">
-          <article class="timeline-item reveal"><div class="timeline-date">CURRENT</div><div class="timeline-marker"></div><div class="timeline-content"><span class="tag">UNDERGRADUATE</span><h3>B.Tech — Artificial Intelligence & Machine Learning</h3><p class="institution">Shri Ramswaroop Memorial University (SRMU)</p><p>Building foundations in programming, mathematics, computer science and machine learning while developing practical projects.</p></div></article>
-          <article class="timeline-item reveal"><div class="timeline-date">2023</div><div class="timeline-marker"></div><div class="timeline-content"><span class="tag">SENIOR SECONDARY</span><h3>Class XII</h3><p class="institution">Surya Public School, Bhilwal, Barabanki</p><p>Completed senior secondary education in 2023.</p></div></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section container" id="skills">
-      <div class="section-heading reveal"><p class="section-index">03 / SKILLS</p><h2>Tools I’m learning <span class="gradient-text">& using.</span></h2><p class="section-subtitle">A growing toolkit built through coursework, experimentation and hands-on projects.</p></div>
-      <div class="skills-grid">
-        <article class="skill-card reveal"><div class="skill-card-head"><span>01</span><span>⌘</span></div><h3>Web development</h3><p>Creating responsive, accessible interfaces and interactive web experiences.</p><div class="skill-chips"><span>HTML5</span><span>CSS3</span><span>JavaScript</span></div></article>
-        <article class="skill-card reveal"><div class="skill-card-head"><span>02</span><span>⌁</span></div><h3>Programming</h3><p>Developing logical thinking and problem-solving through programming practice.</p><div class="skill-chips"><span>Python</span><span>Java</span><span>C</span></div></article>
-        <article class="skill-card reveal"><div class="skill-card-head"><span>03</span><span>◈</span></div><h3>AI & data</h3><p>Exploring machine learning concepts, data handling and intelligent applications.</p><div class="skill-chips"><span>AI / ML</span><span>NumPy</span><span>Matplotlib</span></div></article>
-        <article class="skill-card reveal"><div class="skill-card-head"><span>04</span><span>⚙</span></div><h3>Tools & hardware</h3><p>Experimenting with development tools, version control and embedded systems.</p><div class="skill-chips"><span>Git & GitHub</span><span>VS Code</span><span>ESP32</span></div></article>
-      </div>
-      <p class="note-text">Skills represent areas of study and hands-on practice; proficiency grows with each project.</p>
-    </section>
-
-    <section class="section section-muted" id="projects">
-      <div class="container">
-        <div class="section-heading reveal"><p class="section-index">04 / SELECTED WORK</p><h2>Ideas turned into <span class="gradient-text">projects.</span></h2><p class="section-subtitle">A selection of experiments and builds. Some are works in progress.</p></div>
-        <div class="projects-grid">
-          <article class="project-card project-featured reveal"><div class="project-art art-socket"><div class="socket-device"><span class="socket-screen"></span><span class="socket-led"></span><span class="socket-port"></span></div><span class="art-label">CONNECTED DEVICE / 01</span></div><div class="project-info"><div class="project-topline"><span>EMBEDDED SYSTEMS</span><span>01</span></div><h3>ESP32 Smart Socket</h3><p>A connected socket concept using an ESP32, relay control and a web interface to explore remote switching and Wi-Fi provisioning.</p><div class="project-tags"><span>ESP32</span><span>Arduino</span><span>Firebase</span><span>HTML/CSS/JS</span></div><span class="project-status">Prototype / learning project</span></div></article>
-          <article class="project-card reveal"><div class="project-art art-parth"><div class="sound-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="art-label">VOICE INTERFACE / 02</span><div class="parth-word">PARTH<span>AI</span></div></div><div class="project-info"><div class="project-topline"><span>VOICE ASSISTANT</span><span>02</span></div><h3>Parth AI</h3><p>An experimental bilingual voice-assistant project exploring offline speech recognition and voice interaction in Hindi and English.</p><div class="project-tags"><span>Python</span><span>Vosk</span><span>Speech Recognition</span></div><span class="project-status">Experimental project</span></div></article>
-          <article class="project-card reveal"><div class="project-art art-web"><div class="browser-window"><div class="browser-dots">● ● ●</div><div class="browser-lines"><i></i><i></i><i></i></div><div class="browser-blocks"><b></b><b></b><b></b></div></div><span class="art-label">WEB EXPERIENCE / 03</span></div><div class="project-info"><div class="project-topline"><span>WEB DEVELOPMENT</span><span>03</span></div><h3>Interactive Web Experiments</h3><p>A collection of front-end practice focused on layout, responsive design, JavaScript interactions and clean user experiences.</p><div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><span class="project-status">Ongoing practice</span></div></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section container" id="contact">
-      <div class="contact-panel reveal">
-        <div><p class="section-index">05 / CONTACT</p><h2>Have an idea?<br><span class="gradient-text">Let’s build it.</span></h2><p class="contact-copy">I’m open to learning opportunities, collaborations and conversations about technology. Send me a message.</p></div>
-        <div class="contact-details">
-          <a class="contact-link" href="mailto:abhaykumarmishra0567@gmail.com"><span>EMAIL</span><strong>abhaykumarmishra0567@gmail.com ↗</strong></a>
-          <a class="contact-link" href="https://github.com/abhaykumarmishra0567-jpg" target="_blank" rel="noopener"><span>GITHUB</span><strong>github.com/abhaykumarmishra0567-jpg ↗</strong></a>
-          <a class="contact-link" href="https://www.linkedin.com/in/abhaykumarmishra0567" target="_blank" rel="noopener"><span>LINKEDIN</span><strong>Connect with me ↗</strong></a>
-          <button class="button button-primary copy-email" id="copyEmail" data-email="abhaykumarmishra0567@gmail.com">Copy email address <span>⧉</span></button>
-          <p class="form-note" id="copyStatus" aria-live="polite">Replace the placeholder contact details with your own before publishing.</p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer"><div class="container footer-inner"><a class="brand" href="#home"><span class="brand-mark">A</span><span>abhay<span class="brand-dot">.</span></span></a><p>Designed & built with curiosity. <span>© <span id="year"></span> Abhay Kumar Mishra</span></p><a href="#home" class="back-top">BACK TO TOP ↑</a></div></footer>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="script.js"></script>
-</body>
-</html>
+<body id="home">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="#home"><span class="photo"><img alt="" src="assets/profile.jpg"></span>Abhay Kumar Mishra</a>
+<nav aria-label="Main"><a href="#projects">Work</a><a href="#github">GitHub</a><a href="#about">About</a></nav>
+<a class="contact" href="#contact">Contact</a>
+</div></header>
+<main id="main" class="wrap">
+<section class="hero">
+<div><div class="label"><i></i> AI &amp; ML student · India</div>
+<h1>Abhay Kumar<br>Mishra<span>.</span></h1>
+<p>I build interactive tools that let people train a model, explore a dataset or trace an algorithm in their browser.</p>
+<div class="actions"><a class="primary" href="#projects">Explore work ↓</a><a href="https://github.com/abhaykumarmishra0567-jpg">GitHub</a><a href="https://www.linkedin.com/in/abhaykumarmishra0567">LinkedIn</a></div></div>
+<figure><canvas width="1100" height="800" id="mesh" role="img" aria-label="Wireframe plot of a mathematical surface with two peaks and a valley"></canvas>
+<figcaption>Fig. 01 &nbsp; / &nbsp; Response surface <button id="rotate" aria-label="Rotate surface by 30 degrees">Rotate ↻</button></figcaption></figure>
+</section>
+<section id="projects">
+<div class="heading"><h2>Selected work</h2><a href="#github">All repositories ↓</a></div>
+<div class="cards">
+<article>
+<div class="art a0"><canvas id="plot0" width="720" height="360" aria-hidden="true"></canvas></div>
+<div class="info"><small>01 / Machine learning</small><h3>NeuralLab</h3>
+<p>Train a model on synthetic data or your own CSV. Adjust the learning rate and compare predictions on held-out data.</p>
+<details><summary>Design notes</summary><p>I wanted to see when a better fit on training data stops helping on new samples. NeuralLab keeps the training history next to the model view. Try changing the polynomial degree while keeping the seed fixed.</p></details>
+<div class="actions"><a href="https://abhaykumarmishra0567-jpg.github.io/NeuralLab-ML-Playground/" aria-label="Open NeuralLab demo">Live demo</a><a href="https://github.com/abhaykumarmishra0567-jpg/NeuralLab-ML-Playground" aria-label="NeuralLab source on GitHub">Source code</a></div></div>
+</article>
+<article>
+<div class="art a1"><pre><b>SELECT</b> subject, <em>AVG</em>(score)
+<b>FROM</b> results
+<b>GROUP BY</b> subject
+<b>ORDER BY</b> 2 <b>DESC</b>;</pre></div>
+<div class="info"><small>02 / Data tools</small><h3>QueryLab</h3>
+<p>Run SQLite queries in the browser, import a CSV or practise on a sample database with built-in exercises.</p>
+<details><summary>Design notes</summary><p>A practice query can change the very data used to check the next answer. QueryLab evaluates exercises against a separate copy of the practice database. The SQL engine runs locally through WebAssembly.</p></details>
+<div class="actions"><a href="https://abhaykumarmishra0567-jpg.github.io/QueryLab-SQL-Playground/" aria-label="Open QueryLab demo">Live demo</a><a href="https://github.com/abhaykumarmishra0567-jpg/QueryLab-SQL-Playground" aria-label="QueryLab source on GitHub">Source code</a></div></div>
+</article>
+<article>
+<div class="art a2"><canvas id="plot2" width="720" height="360" aria-hidden="true"></canvas></div>
+<div class="info"><small>03 / Algorithms</small><h3>AlgoScope</h3>
+<p>Step through an algorithm on your own input. Compare the visual state with Java or Python code at each step.</p>
+<details><summary>Design notes</summary><p>I built this to make changes in an array easier to follow. Pause playback, inspect the highlighted elements and use the resulting structure as the input for another run.</p></details>
+<div class="actions"><a href="https://abhaykumarmishra0567-jpg.github.io/AlgoScope-DSA-Visualizer/" aria-label="Open AlgoScope demo">Live demo</a><a href="https://github.com/abhaykumarmishra0567-jpg/AlgoScope-DSA-Visualizer" aria-label="AlgoScope source on GitHub">Source code</a></div></div>
+</article></div>
+<details class="extra"><summary>More experiments</summary>
+<h3>Nexus Control · ESP32 smart socket</h3><p>A Wi-Fi controlled relay with a web interface. I used Firebase to sync the switch state and a setup portal to configure Wi-Fi.</p>
+<h3>Parth AI</h3><p>A voice assistant prototype for exploring offline speech recognition in Hindi and English with Python and Vosk.</p>
+<h3>Interactive web experiments</h3><p>Small studies in responsive layout and browser interactions using HTML, CSS and JavaScript.</p></details>
+</section>
+<section id="github">
+<div class="heading"><h2>Latest on GitHub</h2><a href="https://github.com/abhaykumarmishra0567-jpg?tab=repositories">View GitHub</a></div>
+<div id="stats"></div>
+<div class="tools"><input type="search" id="search" aria-label="Search repositories" placeholder="Search repositories"><select id="language" aria-label="Filter by language"><option value="">All languages</option></select></div>
+<div id="list"></div><div class="foot"><span role="status" id="status">Loading public repositories…</span><button id="more" hidden>Show more ↓</button></div>
+<noscript>Enable JavaScript to search repositories or open GitHub above.</noscript>
+</section>
+<section id="about" class="split">
+<h2>About me</h2><div><p>I’m studying Artificial Intelligence and Machine Learning at Shri Ramswaroop Memorial University. I like building tools around questions I run into in class, from how a model fits noisy data to what happens inside a sorting algorithm.</p>
+<p>Outside the browser, I work with ESP32 boards and experiment with offline speech recognition.</p>
+<h3>Education</h3><p>B.Tech in Artificial Intelligence &amp; Machine Learning · In progress<br>Shri Ramswaroop Memorial University</p><p>Class XII · 2023<br>Surya Public School, Bhilwal, Barabanki</p>
+<h3>Tools I use</h3><p>Python, Java, C, JavaScript, HTML, CSS, SQL, NumPy, Matplotlib, Git, Firebase and ESP32</p>
+</div></section>
+<section id="contact" class="split"><h2>Get in touch</h2><div><p>I’m open to collaborations and learning opportunities in machine learning, software and connected devices.</p>
+<div class="actions"><a href="mailto:abhaykumarmishra0567@gmail.com">abhaykumarmishra0567@gmail.com</a><button id="copy">Copy email</button></div><span role="status" id="notice"></span></div></section>
+</main><footer class="wrap foot">Abhay Kumar Mishra<a href="#home">Back to top ↑</a></footer>
+</body></html>

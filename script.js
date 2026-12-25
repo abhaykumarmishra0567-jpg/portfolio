@@ -1,127 +1,88 @@
-// Mobile navigation
-const menuToggle = document.getElementById('menuToggle');
-const navLinks = document.getElementById('navLinks');
-menuToggle.addEventListener('click', () => {
-  const isOpen = navLinks.classList.toggle('open');
-  menuToggle.setAttribute('aria-expanded', String(isOpen));
-  menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
-});
-navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-  navLinks.classList.remove('open');
-  menuToggle.setAttribute('aria-expanded', 'false');
-}));
+'use strict';
+const byId = id => document.getElementById(id);
 
-// Small typing effect for the hero role.
-const roleElement = document.getElementById('typedRole');
-const roles = ['code', 'AI & ML', 'creative ideas', 'technology'];
-let roleIndex = 0, charIndex = 0, deleting = false;
-function typeRole() {
-  const word = roles[roleIndex];
-  roleElement.textContent = word.slice(0, charIndex);
-  if (!deleting && charIndex < word.length) charIndex++;
-  else if (deleting && charIndex > 0) charIndex--;
-  else if (!deleting) { deleting = true; setTimeout(typeRole, 1050); return; }
-  else { deleting = false; roleIndex = (roleIndex + 1) % roles.length; }
-  setTimeout(typeRole, deleting ? 55 : 95);
-}
-if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) typeRole();
-
-// Reveal sections as they enter the viewport.
-const revealObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      revealObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12 });
-document.querySelectorAll('.reveal').forEach(element => revealObserver.observe(element));
-
-// Scroll progress and footer year.
-const progress = document.getElementById('scrollProgress');
-window.addEventListener('scroll', () => {
-  const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-  progress.style.width = `${scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0}%`;
-}, { passive: true });
-document.getElementById('year').textContent = new Date().getFullYear();
-
-// Copy contact email after the placeholder is replaced.
-const copyButton = document.getElementById('copyEmail');
-const toast = document.getElementById('toast');
-copyButton.addEventListener('click', async () => {
-  const email = copyButton.dataset.email;
-  if (email.includes('YOUR_EMAIL')) {
-    toast.textContent = 'Add your email in index.html first.';
-  } else {
-    try {
-      await navigator.clipboard.writeText(email);
-      toast.textContent = 'Email address copied!';
-    } catch {
-      toast.textContent = `Email: ${email}`;
-    }
+byId('copy').onclick = async () => {
+  const email = document.querySelector('a[href^="mailto:"]');
+  try {
+    await navigator.clipboard.writeText(email.textContent);
+    byId('notice').textContent = 'Email copied.';
+  } catch {
+    window.getSelection().selectAllChildren(email);
+    byId('notice').textContent = 'Email selected. Use your device’s copy command.';
   }
-  toast.classList.add('show');
-  setTimeout(() => toast.classList.remove('show'), 2300);
-});
+};
 
-
-// Public repository feed below the hand-picked projects. No credentials required.
+// Read public repository metadata only. Keep the last complete snapshot on failure.
 (() => {
-  const selected = document.querySelector('#projects .projects-grid');
-  if (!selected) return;
   const user = 'abhaykumarmishra0567-jpg';
   const profile = 'https://github.com/' + user;
   const exclude = new Set(['portfolio', user]);
-  const feed = document.createElement('section');
-  feed.setAttribute('aria-labelledby', 'github-heading');
-  feed.style.marginTop = '48px';
-  feed.innerHTML = `
-    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:18px">
-      <h3 id="github-heading">Latest on <span class="gradient-text">GitHub</span></h3>
-      <a style="color:var(--cyan)" href="${profile}?tab=repositories" target="_blank" rel="noopener">All repositories ↗</a>
-    </div>
-    <div class="projects-grid"></div>
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px">
-      <small role="status" style="color:var(--muted)">Loading projects…</small>
-      <button type="button" style="background:var(--panel);color:var(--cyan);border:1px solid var(--line);border-radius:8px;padding:10px 16px;cursor:pointer" hidden>Show more</button>
-    </div>`;
-  selected.after(feed);
-  const grid = feed.querySelector('.projects-grid');
-  const status = feed.querySelector('small');
-  const more = feed.querySelector('button');
-  const key = 'portfolio:github:v2:' + user, interval = 300000;
-  let limit = 6, busy = false, next = 0, saved;
+  const key = 'portfolio:github:v3:' + user, interval = 300000;
+  const search = byId('search'), language = byId('language'), more = byId('more');
+  const status = byId('status'), grid = byId('list');
+  let limit = 6, busy = false, next = 0, saved, stale = false;
+
   function node(tag, text, href) {
     const el = document.createElement(tag);
     el.textContent = text;
     if (href) { el.href = href; el.target = '_blank'; el.rel = 'noopener noreferrer'; }
     return el;
   }
-  function render() {
-    const list = saved.items.filter(r => !exclude.has(r.name.toLowerCase()));
-    const cards = list.slice(0,limit).map(r => {
-      const card = node('article',''), links = node('div','');
-      card.className = 'project-card project-info';
-      card.style.overflowWrap = 'anywhere';
-      links.style.cssText = 'display:flex;gap:20px;flex-wrap:wrap;color:var(--cyan);font-size:14px;font-weight:700';
-      links.append(node('a','View code ↗',profile + '/' + encodeURIComponent(r.name)));
+  function website(r) {
+    if (r.homepage) {
       try {
         const url = new URL(r.homepage);
-        if (url.protocol === 'https:') links.append(node('a','Website ↗',url.href));
+        if (url.protocol === 'https:') return url.href;
       } catch {}
-      const date = new Date(r.pushed_at).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
-      const meta = node('div','');
-      meta.className = 'project-topline';
-      meta.append(node('span',r.language || 'Repository'),node('span',r.pushed_at ? 'Pushed ' + date : 'New'));
-      card.append(meta,
-        node('h3',r.name.replace(/[-_]+/g,' ')),node('p',r.description || ''),links);
-      return card;
-    });
-    grid.replaceChildren(...cards);
-    more.hidden = list.length <= limit;
-    status.textContent = list.length ? cards.length + ' of ' + list.length + ' projects' : 'No public projects to show yet.';
+    }
+    if (r.has_pages) {
+      const path = r.name.toLowerCase() === user+'.github.io' ? '' : encodeURIComponent(r.name)+'/';
+      return 'https://'+user+'.github.io/'+path;
+    }
   }
-  more.onclick = () => { limit += 6; render(); };
+  function row(r) {
+    const item = node('div',''), info = node('div','');
+    item.className = 'repo';
+    info.append(node('a',r.name,profile+'/'+encodeURIComponent(r.name)));
+    if (r.description) info.append(node('p',r.description));
+    item.append(info);
+    if (r.language) item.append(node('small',r.language));
+    if (r.pushed_at) {
+      const time = node('time',new Date(r.pushed_at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}));
+      time.dateTime = r.pushed_at;
+      time.title = 'Last push';
+      item.append(time);
+    }
+    const site = website(r);
+    if (site) {
+      const link = node('a','Website',site);
+      link.setAttribute('aria-label',r.name+' website');
+      item.append(link);
+    }
+    return item;
+  }
+  function render() {
+    if (!saved) return;
+    const repos = saved.items.filter(r => !exclude.has(r.name.toLowerCase()));
+    const languages = [...new Set(repos.map(r=>r.language).filter(Boolean))].sort();
+    const stars = repos.reduce((n,r)=>n+(r.stargazers_count||0),0);
+    byId('stats').textContent = [repos.length+' public projects',languages.length+' languages',
+      repos.filter(website).length+' websites',stars ? stars+' stars' : ''].filter(Boolean).join(' · ');
+    const selected = language.value;
+    language.textContent = '';
+    language.append(new Option('All languages',''),...languages.map(l=>new Option(l,l)));
+    if (languages.includes(selected)) language.value = selected;
+    const query = search.value.trim().toLowerCase();
+    const matches = repos.filter(r => (!language.value || r.language===language.value) &&
+      [r.name,r.description,r.language].join(' ').toLowerCase().includes(query));
+    grid.textContent = '';
+    grid.append(...matches.slice(0,limit).map(row));
+    more.hidden = matches.length <= limit;
+    status.textContent = (stale ? 'Showing saved data. ' : '') + (matches.length ?
+      Math.min(limit,matches.length)+' of '+matches.length+' · Sorted by latest push' : 'No matching repositories.');
+  }
+  search.oninput = language.onchange = () => {limit=6;render();};
+  more.onclick = () => {limit+=6;render();};
   try {
     saved = JSON.parse(localStorage.getItem(key));
     if (saved) { render(); next = Math.min(Date.now()+interval,saved.time+interval) || 0; }
@@ -146,16 +107,19 @@ copyButton.addEventListener('click', async () => {
         if (!Array.isArray(rows)) throw Error('Invalid response');
         for (const r of rows) {
           if (r.private || r.fork || r.archived || r.disabled || !r.name) continue;
-          const {name,description,language,homepage,pushed_at} = r;
-          repos.set(name,{name,description,language,homepage,pushed_at});
+          const {name,description,language,homepage,pushed_at,has_pages,stargazers_count} = r;
+          repos.set(name,{name,description,language,homepage,pushed_at,has_pages,stargazers_count});
         }
         if (rows.length < 100) break;
       }
       saved = {time:Date.now(),items:[...repos.values()].sort((a,b)=>(Date.parse(b.pushed_at)||0)-(Date.parse(a.pushed_at)||0))};
+      stale = false;
       render();
       try { localStorage.setItem(key,JSON.stringify(saved)); } catch {}
     } catch {
-      status.textContent = saved ? 'Showing saved projects. GitHub refresh failed.' : 'Projects unavailable. Visit All repositories above.';
+      stale = true;
+      if (saved) render();
+      else status.textContent = 'GitHub is unavailable. Use the View GitHub link above.';
     } finally { clearTimeout(timer); busy = false; }
   }
   update();
@@ -163,3 +127,49 @@ copyButton.addEventListener('click', async () => {
   document.addEventListener('visibilitychange',update);
   window.addEventListener('online',update);
 })();
+
+
+// Draw the response surface from a sum of Gaussian functions, back to front.
+function surface(angle) {
+  const ctx = byId('mesh').getContext('2d');
+  ctx.clearRect(0,0,1100,800);
+  const c = Math.cos(angle), s = Math.sin(angle);
+  const bell = (x,y) => Math.exp(-x*x-y*y);
+  function point(i,j) {
+    const a = (i-32)/16, b = (j-32)/16;
+    const x = a*c-b*s, y = a*s+b*c;
+    const z = 1.7*bell((x-.55)*1.55,(y+.45)*1.35)
+      +1.05*bell((x+1.05)*1.85,(y-.15)*1.4)
+      -.8*bell((x-.1)*1.6,(y-.85)*1.8);
+    return [550+(a-b)*130,475+(a+b)*69-z*218,z];
+  }
+  ctx.lineWidth = 1.6;
+  for(let j=0;j<64;j++) for(let i=0;i<64;i++) {
+    const pts=[point(i,j),point(i+1,j),point(i+1,j+1),point(i,j+1)];
+    const z=pts[0][2], t=(z+.8)/2.5;
+    ctx.beginPath();
+    for(const [x,y] of pts) ctx.lineTo(x,y);
+    ctx.closePath();
+    ctx.fillStyle='hsl('+(182-90*t)+',40%,'+(7+18*t*t)+'%)';
+    ctx.strokeStyle='hsla('+(183-106*t)+',80%,73%,'+(.28+.69*t)+')';
+    ctx.fill();ctx.stroke();
+  }
+}
+let angle=0;
+surface(angle);
+byId('rotate').onclick=()=>surface(angle+=Math.PI/6);
+
+const chart=byId('plot0').getContext('2d');
+for(let i=0;i<100;i++){
+  const x=50+i*6.2, y=184+80*Math.sin(x/99);
+  chart.fillStyle=i%3?'#79ddd0':'#bcf38e';
+  chart.beginPath();chart.arc(x,y+Math.sin(i*32)*Math.cos(i*13)*65,5,0,7);chart.fill();
+}
+chart.beginPath();
+for(let x=38;x<682;x++) chart.lineTo(x,184+80*Math.sin(x/99));
+chart.lineWidth=4;chart.strokeStyle='#deffc1';chart.stroke();
+const bars=byId('plot2').getContext('2d');
+[1,2,3,4,5,6,7,13,9,11,15,8,12,10,14,16].forEach((v,i)=>{
+  bars.fillStyle=i<7?'#ffa979':i===7||i===11?'#ffebbf':'#93583e';
+  bars.fillRect(50+i*39,308-16*v,28,16*v);
+});
